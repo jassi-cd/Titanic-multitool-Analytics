@@ -1,0 +1,148 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build='2024.1.0' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-location>
+    <file-path>cleaned_titanic_dataset.csv</file-path>
+  </document-location>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Cleaned Titanic Dataset' inline='true' name='federated.titanic' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='cleaned_titanic_dataset' name='textscan.titanic'>
+            <connection class='textscan' directory='../data' filename='cleaned_titanic_dataset.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation connection='textscan.titanic' name='cleaned_titanic_dataset.csv' table='[cleaned_titanic_dataset#csv]' type='table'>
+          <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+            <column datatype='integer' name='PassengerId' ordinal='0' />
+            <column datatype='integer' name='Survived' ordinal='1' />
+            <column datatype='integer' name='Pclass' ordinal='2' />
+            <column datatype='string' name='Name' ordinal='3' />
+            <column datatype='string' name='Sex' ordinal='4' />
+            <column datatype='real' name='Age' ordinal='5' />
+            <column datatype='integer' name='SibSp' ordinal='6' />
+            <column datatype='integer' name='Parch' ordinal='7' />
+            <column datatype='string' name='Ticket' ordinal='8' />
+            <column datatype='real' name='Fare' ordinal='9' />
+            <column datatype='string' name='Cabin' ordinal='10' />
+            <column datatype='string' name='Embarked' ordinal='11' />
+            <column datatype='string' name='Title' ordinal='12' />
+            <column datatype='integer' name='FamilySize' ordinal='13' />
+            <column datatype='integer' name='IsAlone' ordinal='14' />
+            <column datatype='string' name='Deck' ordinal='15' />
+            <column datatype='string' name='AgeGroup' ordinal='16' />
+            <column datatype='string' name='FareBin' ordinal='17' />
+          </columns>
+        </relation>
+      </connection>
+      <column datatype='real' name='[Survival Rate]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Survived]) / COUNT([PassengerId])' />
+      </column>
+      <column datatype='string' name='[Survival Status]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [Survived] = 1 THEN &quot;Survived&quot; ELSE &quot;Perished&quot; END' />
+      </column>
+      <column datatype='integer' name='[PassengerId]' role='dimension' type='ordinal' />
+      <column datatype='integer' name='[Pclass]' role='dimension' type='ordinal' />
+      <column datatype='string' name='[Sex]' role='dimension' type='nominal' />
+      <column datatype='string' name='[Embarked]' role='dimension' type='nominal' />
+      <column datatype='string' name='[AgeGroup]' role='dimension' type='nominal' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='KPI_Cards'>
+      <table>
+        <view>
+          <datasources>
+            <datasource name='federated.titanic' />
+          </datasources>
+          <datasource-dependencies datasource='federated.titanic'>
+            <column name='[PassengerId]' />
+            <column name='[Survived]' />
+            <column name='[Fare]' />
+            <column name='[Survival Rate]' />
+          </datasource-dependencies>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Survival_by_Gender_and_Class'>
+      <table>
+        <view>
+          <datasources>
+            <datasource name='federated.titanic' />
+          </datasources>
+          <datasource-dependencies datasource='federated.titanic'>
+            <column name='[Pclass]' />
+            <column name='[Sex]' />
+            <column name='[Survival Rate]' />
+          </datasource-dependencies>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Age_Cohort_Analysis'>
+      <table>
+        <view>
+          <datasources>
+            <datasource name='federated.titanic' />
+          </datasources>
+          <datasource-dependencies datasource='federated.titanic'>
+            <column name='[AgeGroup]' />
+            <column name='[Survival Rate]' />
+          </datasource-dependencies>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Embarkation_Port_Performance'>
+      <table>
+        <view>
+          <datasources>
+            <datasource name='federated.titanic' />
+          </datasources>
+          <datasource-dependencies datasource='federated.titanic'>
+            <column name='[Embarked]' />
+            <column name='[Survival Rate]' />
+            <column name='[PassengerId]' />
+          </datasource-dependencies>
+        </view>
+      </table>
+    </worksheet>
+    <worksheet name='Fare_Distribution_by_Class'>
+      <table>
+        <view>
+          <datasources>
+            <datasource name='federated.titanic' />
+          </datasources>
+          <datasource-dependencies datasource='federated.titanic'>
+            <column name='[Pclass]' />
+            <column name='[Fare]' />
+            <column name='[Survival Status]' />
+          </datasource-dependencies>
+        </view>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Titanic_Executive_Dashboard'>
+      <style />
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='12000' id='2' name='Header_Banner' type-v2='text' w='100000' x='0' y='0'>
+            <formatted-text>
+              <run fontcolor='#1D3557' fontsize='18' bold='true'>Titanic Disaster Analytics &amp; Passenger Survival Dashboard</run>
+              <run>&#10;</run>
+              <run fontcolor='#555555' fontsize='10'>End-to-end demographic, economic, and operational survival insights</run>
+            </formatted-text>
+          </zone>
+          <zone h='18000' id='3' name='KPI_Cards' type-v2='widget' w='100000' x='0' y='12000' />
+          <zone h='35000' id='4' name='Survival_by_Gender_and_Class' type-v2='widget' w='50000' x='0' y='30000' />
+          <zone h='35000' id='5' name='Age_Cohort_Analysis' type-v2='widget' w='50000' x='50000' y='30000' />
+          <zone h='35000' id='6' name='Embarkation_Port_Performance' type-v2='widget' w='50000' x='0' y='65000' />
+          <zone h='35000' id='7' name='Fare_Distribution_by_Class' type-v2='widget' w='50000' x='50000' y='65000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>
